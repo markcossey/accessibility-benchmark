@@ -27,7 +27,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const skillDir = path.resolve(here, '..');
-const toolsDir = process.env.VPAT_BENCHMARK_TOOLS || path.join(os.homedir(), '.vpat-benchmark', 'tools');
+const toolsDir = process.env.ACCESSIBILITY_BENCHMARK_TOOLS || path.join(os.homedir(), '.accessibility-benchmark', 'tools');
 
 const args = process.argv.slice(2);
 const flag = n => args.includes(n);

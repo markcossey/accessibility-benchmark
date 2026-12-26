@@ -1,4 +1,4 @@
-# VPAT Benchmark
+# Accessibility Benchmark
 
 A Claude skill that compares your product's accessibility with your competitors' and produces a
 single interactive HTML report. It uses the best public evidence it can find for each vendor:
@@ -40,27 +40,27 @@ Version 0.3, for trying out.
 
 ## Try it
 
-1. See the example: open `skills/vpat-benchmark/examples/example-report.html` (made-up data).
+1. See the example: open `skills/accessibility-benchmark/examples/example-report.html` (made-up data).
 2. Run it: in Claude Code, ask "benchmark our accessibility against competitors" or run
-   `/vpat-benchmark`, then follow the prompts.
+   `/accessibility-benchmark`, then follow the prompts.
 
 To build a report from a run file yourself:
 
 ```bash
-node skills/vpat-benchmark/scripts/build-report.mjs path/to/run.json
+node skills/accessibility-benchmark/scripts/build-report.mjs path/to/run.json
 ```
 
 ## How it's built
 
-- `skills/vpat-benchmark/SKILL.md`: the workflow Claude follows.
-- `skills/vpat-benchmark/data/`: WCAG criteria, improvement actions, market readiness rules,
+- `skills/accessibility-benchmark/SKILL.md`: the workflow Claude follows.
+- `skills/accessibility-benchmark/data/`: WCAG criteria, improvement actions, market readiness rules,
   user groups, jurisdictions and population figures (checked at source), as plain JSON.
-- `skills/vpat-benchmark/scripts/build-report.mjs`: validates the data and builds the report.
+- `skills/accessibility-benchmark/scripts/build-report.mjs`: validates the data and builds the report.
   No dependencies beyond Node.js.
-- `skills/vpat-benchmark/scripts/audit.mjs`: the automated scan (axe-core in headless
+- `skills/accessibility-benchmark/scripts/audit.mjs`: the automated scan (axe-core in headless
   Chromium via Playwright). `node audit.mjs --setup` installs them into
-  `~/.vpat-benchmark/tools`, outside this repo.
-- `skills/vpat-benchmark/templates/report.html`: the report: one self-contained file, light
+  `~/.accessibility-benchmark/tools`, outside this repo.
+- `skills/accessibility-benchmark/templates/report.html`: the report: one self-contained file, light
   and dark themes, print styles, no external requests.
 
 Claude does the judgement work (finding competitors, reading ACRs and statements). Everything that should

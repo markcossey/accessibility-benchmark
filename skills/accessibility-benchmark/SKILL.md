@@ -1,9 +1,9 @@
 ---
-name: vpat-benchmark
+name: accessibility-benchmark
 description: Benchmark a website or product's accessibility against its competitors using the best public evidence available (Accessibility Conformance Reports, often called VPATs; accessibility statements; published index scores; and an automated axe-core scan), then produce an interactive HTML report showing business value, user value and business risk, with improvements the user can tick to see what changes. Works for B2B and SaaS products and for consumer sites such as retailers. Use when someone wants to compare their accessibility, VPAT/ACR or accessibility statement with competitors, see which markets or procurement processes they qualify for, or prioritise accessibility work.
 ---
 
-# VPAT Benchmark
+# Accessibility Benchmark
 
 You compare the user's product with its competitors and produce a single interactive HTML
 report. Many products have no Accessibility Conformance Report (ACR), especially consumer sites,
@@ -45,7 +45,7 @@ ACR, the same scan, the same index), so a vendor isn't rewarded for publishing l
   improvements, procurement readiness rules, user groups and laws. Read-only during a run.
 - `data/vendors/`: a starter library of competitor evidence already extracted (may be empty).
 - `scripts/audit.mjs`: the automated scan. Run `node SKILL_DIR/scripts/audit.mjs --setup` once
-  to install Playwright and axe-core into `~/.vpat-benchmark/tools`.
+  to install Playwright and axe-core into `~/.accessibility-benchmark/tools`.
 - `scripts/build-report.mjs`: validates a run file and writes the report.
 - `templates/report.html`: the report design. Don't edit it during a run.
 - `examples/example-run.json`: a complete run file with made-up data (ACR-based). Use it as the
@@ -145,7 +145,7 @@ Then work out the rest without asking:
   and that the report can be rebuilt with others.
 
 Create the run folder in the current working directory:
-`vpat-benchmark-runs/<YYYY-MM-DD>-<product-slug>/` with `vendors/` and `audits/` subfolders.
+`accessibility-benchmark-runs/<YYYY-MM-DD>-<product-slug>/` with `vendors/` and `audits/` subfolders.
 
 ### 3. Confirm competitors
 
@@ -167,7 +167,7 @@ you'll only interrupt if a decision is needed.
 ### 4. Gather each competitor's evidence (on its own)
 
 For each confirmed competitor:
-1. Check `~/.vpat-benchmark/library/<slug>.json` and `SKILL_DIR/data/vendors/<slug>.json`.
+1. Check `~/.accessibility-benchmark/library/<slug>.json` and `SKILL_DIR/data/vendors/<slug>.json`.
    Reuse evidence retrieved within 6 months, but still check for a newer ACR or statement, and
    always run a fresh scan so all scans in a run are from the same day and tool version.
 2. **ACR:** search "<vendor> VPAT", "<vendor> ACR", "<vendor> accessibility conformance report",
@@ -198,7 +198,7 @@ For each confirmed competitor:
    such as a council, don't count. If the page can't be read, leave `venueAccess` out and say so
    in `notes`.
 7. Write the vendor file to the run's `vendors/<slug>.json` (format below, with the scan output
-   as `automated`) and copy it to `~/.vpat-benchmark/library/<slug>.json`.
+   as `automated`) and copy it to `~/.accessibility-benchmark/library/<slug>.json`.
 
 A competitor with nothing usable (no ACR, no readable statement, no index score, scan blocked)
 goes in `noEvidence` with where you looked.

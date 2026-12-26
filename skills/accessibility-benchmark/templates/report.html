@@ -554,7 +554,7 @@
   }
 
   // ---- State ---------------------------------------------------------------
-  const KEY = 'vpat-benchmark:' + (run.id || run.product.name);
+  const KEY = 'accessibility-benchmark:' + (run.id || run.product.name);
   let ticked = new Set();
   try { ticked = new Set(JSON.parse(store.get(KEY) || '[]').filter(id => D.actions.some(a => a.id === id))); } catch { ticked = new Set(); }
   const base = apply(new Set());
@@ -1115,7 +1115,7 @@
   }
 
   function renderFooter() {
-    $('disclaimer').innerHTML = `<p><strong>Disclaimer.</strong> Based on vendors' own published reports and statements, automated scans and published third-party scores${own.layers.acr ? '' : ', and partial evidence of your own conformance'}. This is a benchmarking aid, not a definitive ranking, a legal assessment or legal advice. Market readiness rules are guidance on typical buyer expectations. Penalty information marked unverified has not been checked against the official source.</p><p>Made with the VPAT Benchmark skill.</p>`;
+    $('disclaimer').innerHTML = `<p><strong>Disclaimer.</strong> Based on vendors' own published reports and statements, automated scans and published third-party scores${own.layers.acr ? '' : ', and partial evidence of your own conformance'}. This is a benchmarking aid, not a definitive ranking, a legal assessment or legal advice. Market readiness rules are guidance on typical buyer expectations. Penalty information marked unverified has not been checked against the official source.</p><p>Made with the Accessibility Benchmark skill.</p>`;
   }
 
   function renderAll(announce) {
@@ -1174,8 +1174,8 @@
   const root = document.documentElement, toggleBtn = $('theme-toggle');
   const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
   const syncToggle = () => { toggleBtn.setAttribute('aria-pressed', isDark()); };
-  const savedTheme = store.get('vpat-benchmark:theme'); if (savedTheme) root.dataset.theme = savedTheme;
-  toggleBtn.addEventListener('click', () => { root.dataset.theme = isDark() ? 'light' : 'dark'; store.set('vpat-benchmark:theme', root.dataset.theme); syncToggle(); });
+  const savedTheme = store.get('accessibility-benchmark:theme'); if (savedTheme) root.dataset.theme = savedTheme;
+  toggleBtn.addEventListener('click', () => { root.dataset.theme = isDark() ? 'light' : 'dark'; store.set('accessibility-benchmark:theme', root.dataset.theme); syncToggle(); });
   syncToggle();
 
   $('position-picker').innerHTML = methods.length > 1 ? picker('pos-method', 'Rank by', methods, posMethod.id) : '';
