@@ -565,8 +565,9 @@
   // Reporting decisions (ACR edition, date) only matter where buyers ask for an ACR.
   const relevant = D.actions.filter(a => valueOf.get(a.id).changes && (markets.length || a.kind !== 'reporting' || a.effects.some(e => e.statement)));
   const irrelevant = D.actions.filter(a => !relevant.includes(a));
-  // Stable numbering: by initial value for effort.
-  relevant.sort((a, b) => (valueOf.get(b.id).v / b.effort) - (valueOf.get(a.id).v / a.effort) || a.effort - b.effort);
+  // Stable numbering: by initial value for effort. Changes that only re-describe a failure (paperOnly)
+  // fix nothing, so they always come last and are never suggested as what to do first.
+  relevant.sort((a, b) => !!a.paperOnly - !!b.paperOnly || (valueOf.get(b.id).v / b.effort) - (valueOf.get(a.id).v / a.effort) || a.effort - b.effort);
   const number = new Map(relevant.map((a, i) => [a.id, i + 1]));
 
   // ---- Rendering helpers ---------------------------------------------------
@@ -586,6 +587,7 @@
   const critName = id => crit.get(id) ? `${id} ${crit.get(id).name}` : id;
 
   function quadrantOf(a, v, maxV) {
+    if (a.paperOnly) return 'Fixes nothing itself';
     const high = maxV > 0 && v / maxV >= .5;
     if (high) return a.effort === 1 ? 'Quick win' : a.effort === 2 ? 'High value' : 'Big bet';
     return a.effort === 1 ? 'Easy extra' : 'Lower value';
@@ -674,7 +676,7 @@
 
   function renderActions(state) {
     const vals = new Map(relevant.map(a => [a.id, valueOf.get(a.id).v]));
-    const maxV = Math.max(0, ...vals.values());
+    const maxV = Math.max(0, ...relevant.filter(a => !a.paperOnly).map(a => vals.get(a.id)));
     $('action-list').innerHTML = relevant.map(a => {
       const on = ticked.has(a.id), v = vals.get(a.id);
       const crits = [...new Set(a.effects.filter(e => e.criterion).map(e => e.criterion))];
@@ -716,7 +718,7 @@
     const hitNames = joinAnd(hit.map(x => x.g.name.charAt(0).toLowerCase() + x.g.name.slice(1)));
     const affectedMore = `${hit.length ? esc(hitNames.charAt(0).toUpperCase() + hitNames.slice(1)) + '. ' : ''}${unk.length ? `${unk.length} group${unk.length === 1 ? '' : 's'} not yet assessed.` : ''}${fig ? ` ${esc(fig)}` : ''}`;
     // What should we do first?
-    const next = relevant.filter(a => !ticked.has(a.id)).slice(0, 3);
+    const next = relevant.filter(a => !ticked.has(a.id) && !a.paperOnly).slice(0, 3);
     const first = next.length ? `<ol>${next.map(a => `<li>${esc(titleOf(a))}</li>`).join('')}</ol>` : (own.layers.acr || own.layers.manual ? '<p>None of the fixes in this report covers what\'s left. See the remaining gaps under Criterion by criterion.</p>' : '<p>Nothing left that the evidence points to. A manual check would show more.</p>');
     $('summary').innerHTML = `
       <section class="answer" aria-labelledby="ans-1"><h2 id="ans-1">Where do we stand?</h2><p class="lead">${stand}</p><p>${standMore}</p>${extra('stand')}${go('tab-business', 'See how you compare')}</section>

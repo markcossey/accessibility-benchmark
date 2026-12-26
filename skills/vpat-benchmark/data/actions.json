@@ -1,5 +1,5 @@
 {
-  "$comment": "Things you could do to improve. effects: {criterion, to} sets a rating; {criterion, step: 1} raises it one level (DNS -> PS -> S); {criterion, from, to} only applies when the current rating matches 'from'; {acr: {...}} changes the ACR itself. effort: 1 low, 2 medium, 3 high. kind: code | design | content | reporting. Written from public WCAG guidance (https://www.w3.org/WAI/WCAG22/Understanding/).",
+  "$comment": "Things you could do to improve. effects: {criterion, to} sets a rating; {criterion, step: 1} raises it one level (DNS -> PS -> S); {criterion, from, to} only applies when the current rating matches 'from'; {acr: {...}} changes the ACR itself. effort: 1 low, 2 medium, 3 high. kind: code | design | content | reporting. paperOnly: only changes how a failure is described, so it is listed last and never suggested first. Written from public WCAG guidance (https://www.w3.org/WAI/WCAG22/Understanding/).",
   "actions": [
     {
       "id": "target-size",
@@ -360,9 +360,10 @@
     {
       "id": "reclassify",
       "title": "Re-rate isolated failures as Partially Supports",
-      "detail": "Only where failures are confined to specific components rather than product-wide. A reporting decision, not a code change: document which components fail in the remarks.",
+      "detail": "Only where failures are confined to specific components rather than product-wide. A reporting decision, not a code change: document which components fail in the remarks. The barriers stay until they're fixed.",
       "effort": 1,
       "kind": "reporting",
+      "paperOnly": true,
       "effects": [
         {
           "criterion": "1.3.1",
